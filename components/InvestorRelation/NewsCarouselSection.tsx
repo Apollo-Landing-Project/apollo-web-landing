@@ -92,9 +92,9 @@ export default function NewsCarouselSection({
 
 					<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:justify-end">
 						<p className="max-w-xs text-sm font-medium leading-6 text-[#70819a] sm:max-w-none">
-							{isId ?
-								"Geser kartu atau gunakan panah untuk melihat berita lain."
-							:	"Drag the cards or use the arrows to browse more news."}
+							{isId
+								? "Geser kartu atau gunakan panah untuk melihat berita lain."
+								: "Drag the cards or use the arrows to browse more news."}
 						</p>
 						<div className="flex items-center gap-3">
 							<button
@@ -126,7 +126,10 @@ export default function NewsCarouselSection({
 					>
 						<div className="-ml-6 flex">
 							{items.map((item) => {
-								const imageSrc = (item.image && item.image.trim() !== "") ? item.image : "/assets/news/news-1.png";
+								const imageSrc =
+									item.image && item.image.trim() !== ""
+										? item.image
+										: "/assets/news/news-1.png";
 								const hasDownload = Boolean(item.download_url);
 
 								return (
@@ -135,10 +138,7 @@ export default function NewsCarouselSection({
 										className="min-w-0 flex-[0_0_88%] pl-6 sm:flex-[0_0_60%] lg:flex-[0_0_42%]"
 									>
 										<article className="flex h-full min-h-[470px] flex-col overflow-hidden rounded-[30px] border border-white/70 bg-white shadow-[0_28px_70px_rgba(43,71,111,0.10)] transition-shadow duration-300 hover:shadow-[0_32px_80px_rgba(43,71,111,0.16)] md:min-h-[520px]">
-											<Link
-												href={item.href}
-												className="group block"
-											>
+											<Link href={item.href} className="group block">
 												<div className="relative h-[220px] overflow-hidden md:h-[260px]">
 													<Image
 														src={imageSrc}
@@ -153,7 +153,11 @@ export default function NewsCarouselSection({
 													{item.has_report && (
 														<div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-orange-200/70 bg-white/95 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-orange-600 shadow-lg backdrop-blur-sm">
 															<FileText className="h-3.5 w-3.5" />
-															<span>{isId ? "Dokumen Tersedia" : "Document Available"}</span>
+															<span>
+																{isId
+																	? "Dokumen Tersedia"
+																	: "Document Available"}
+															</span>
 														</div>
 													)}
 												</div>
@@ -178,21 +182,14 @@ export default function NewsCarouselSection({
 														{item.description}
 													</p>
 												</div>
-
-												{item.has_report && (
-													<div className="rounded-2xl border border-orange-100 bg-[#fff6eb] px-4 py-3 text-sm font-medium text-[#b86210]">
-														{isId ?
-															"Berita ini terhubung dengan dokumen investor dan bisa langsung diunduh."
-														:	"This article is linked to an investor document and can be downloaded directly."}
-													</div>
-												)}
-
 												<div className="mt-auto flex flex-col gap-3 border-t border-[#edf2f7] pt-5">
 													<Link
 														href={item.href}
 														className="inline-flex items-center justify-between rounded-2xl border border-[#d9e5f2] bg-[#f7fbff] px-5 py-3.5 text-sm font-semibold text-[#355f8d] transition-all hover:border-[#5a80b9] hover:bg-[#edf5ff]"
 													>
-														<span>{isId ? "Lihat Berita" : "View Article"}</span>
+														<span>
+															{isId ? "Lihat Berita" : "View Article"}
+														</span>
 														<ArrowRight className="h-4 w-4" />
 													</Link>
 
@@ -203,7 +200,9 @@ export default function NewsCarouselSection({
 															rel="noopener noreferrer"
 															className="inline-flex items-center justify-between rounded-2xl border border-orange-500 bg-orange-500 px-5 py-3.5 text-sm font-semibold text-white transition-all hover:bg-orange-600 hover:border-orange-600"
 														>
-															<span>{isId ? "Unduh Dokumen" : "Download Document"}</span>
+															<span>
+																{isId ? "Unduh Dokumen" : "Download Document"}
+															</span>
 															<Download className="h-4 w-4" />
 														</a>
 													)}
@@ -218,9 +217,9 @@ export default function NewsCarouselSection({
 				) : (
 					<div className="rounded-[28px] border border-dashed border-[#cdd8e7] bg-white/75 px-6 py-16 text-center text-[#70819a]">
 						<p className="text-base font-medium">
-							{isId ?
-								"Belum ada berita yang tersedia saat ini."
-							:	"There are no news articles available right now."}
+							{isId
+								? "Belum ada berita yang tersedia saat ini."
+								: "There are no news articles available right now."}
 						</p>
 					</div>
 				)}
