@@ -111,6 +111,7 @@ const DealerCarousel = ({
 										src={(dealer.image && dealer.image.trim() !== "") ? dealer.image : "/assets/news/news-1.png"}
 										alt={dealer.name}
 										fill
+										sizes="(max-width: 768px) 85vw, (max-width: 1440px) 40vw, 576px"
 										className="object-cover transition-transform duration-700 group-hover:scale-110"
 									/>
 									<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

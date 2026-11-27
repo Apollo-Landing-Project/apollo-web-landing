@@ -2,7 +2,6 @@
 import { Metadata } from "next";
 import Hero from "@/components/Hero";
 import AboutUs from "@/components/AboutUs";
-import Services from "@/components/Services";
 import Partners from "@/components/Partners";
 import HomeInvestor from "@/components/HomeInvestor";
 import NewsCarouselSection from "@/components/InvestorRelation/NewsCarouselSection";
@@ -314,9 +313,10 @@ export default async function Home({
   const { lang: pathLang } = await params;
 
   // 1. Lakukan fetching data secara modular paralel (SEO Safe & Non-blocking)
-  const [homeResult, investorResult] = await Promise.all([
+  const [homeResult, investorResult, defaultNews] = await Promise.all([
     fetchHomeContent(pathLang),
     fetchInvestorContent(pathLang),
+    fetchInvestorNews(pathLang),
   ]);
 
   const homeData = homeResult.data;
@@ -329,7 +329,10 @@ export default async function Home({
   const activeLang = isGlobalFallback ? "id" : pathLang;
 
   // 3. Ambil Berita (Selaraskan dengan Investor Relation)
-  const newsSection = await fetchInvestorNews(activeLang);
+  // Berita sudah diambil paralel dengan bahasa path; ambil ulang hanya jika
+  // fallback memaksa bahasa aktif berbeda.
+  const newsSection =
+    activeLang === pathLang ? defaultNews : await fetchInvestorNews(activeLang);
 
   // 4. Safety Check: Merajut data investor jika parsial
   const safeInvestor = homeData.investor || {
@@ -345,10 +348,6 @@ export default async function Home({
       {homeData.hero && <Hero lang={activeLang} data={homeData.hero} />}
 
       {homeData.about && <AboutUs lang={activeLang} data={homeData.about} />}
-
-      {/* {homeData.services && (
-				<Services lang={activeLang} data={homeData.services} />
-			)} */}
 
       <HomeInvestor
         lang={activeLang}

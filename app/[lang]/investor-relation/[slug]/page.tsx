@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
         const title = data.metadata?.title || data.title || "Investor Relation - Apollo";
         const description = data.metadata?.description || data.description || "Investor relation detail page";
-        const ogImage = data.metadata?.og_image || data.image || `${SITE_URL}/og-investor.jpg`;
+        const ogImage = data.metadata?.og_image || data.image || `${SITE_URL}/assets/home-og.webp`;
 
         return {
             title: title,
@@ -173,6 +173,7 @@ export default async function InvestorRelationDetailPage({ params }: { params: P
                                 src={authorImage}
                                 alt={data.author || "Author"}
                                 fill
+                                sizes="48px"
                                 className="object-cover"
                             />
                         </div>
@@ -203,6 +204,7 @@ export default async function InvestorRelationDetailPage({ params }: { params: P
                     src={data.image}
                     alt={data.title}
                     fill
+                    sizes="(max-width: 1440px) 100vw, 1440px"
                     className="object-cover"
                     priority
                 />

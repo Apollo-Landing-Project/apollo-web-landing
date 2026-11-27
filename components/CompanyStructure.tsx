@@ -140,7 +140,7 @@ export default function CompanyStructure({
 							alt="Corporate Governance Organizational Structure"
 							fill
 							className="object-contain"
-							quality={100}
+							quality={90}
 						/>
 					</div>
 				</div>

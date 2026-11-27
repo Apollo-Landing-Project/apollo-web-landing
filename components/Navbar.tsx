@@ -76,7 +76,8 @@ export default function Navbar({ lang = "en" }: { lang?: string }) {
 
 	// Intersection Observer for Active Section on Home Page
 	useEffect(() => {
-		if (pathname !== "/") {
+		const isHomePath = pathname === "/" || pathname === `/${lang}`;
+		if (!isHomePath) {
 			setActiveSection("");
 			return;
 		}
@@ -106,7 +107,7 @@ export default function Navbar({ lang = "en" }: { lang?: string }) {
 		});
 
 		return () => observer.disconnect();
-	}, [pathname]);
+	}, [pathname, lang]);
 
 	const isActiveLink = (link: (typeof navLinks)[0]) => {
 		const pathSegments = pathname.split("/").filter(Boolean);
@@ -161,9 +162,10 @@ export default function Navbar({ lang = "en" }: { lang?: string }) {
 						<Link href={`/${lang}`} className="flex items-center shrink-0">
 							<div className="relative h-10 w-24 md:w-32">
 								<Image
-									src="/logo-new.png"
+									src="/logo-new.webp"
 									alt="Apollo Global Interactive"
 									fill
+									sizes="128px"
 									className="object-contain"
 									priority
 								/>
@@ -207,6 +209,7 @@ export default function Navbar({ lang = "en" }: { lang?: string }) {
 											src={currentLang.flag}
 											alt={currentLang.label}
 											fill
+											sizes="48px"
 											className="object-cover"
 										/>
 									</div>
@@ -247,6 +250,7 @@ export default function Navbar({ lang = "en" }: { lang?: string }) {
 														src={langOption.flag}
 														alt={langOption.label}
 														fill
+														sizes="48px"
 														className="object-cover"
 													/>
 												</div>

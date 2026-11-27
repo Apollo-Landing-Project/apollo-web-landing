@@ -116,6 +116,7 @@ export default function TeamSection({ tag, tagClassName, title, description, mem
                                 src={member.image}
                                 alt={member.name}
                                 fill
+                                sizes="(max-width: 768px) 280px, 350px"
                                 className="object-cover transition-transform duration-500 hover:scale-105 pointer-events-none" // pointer-events-none prevents image dragging interfering with framer-motion
                             />
                             {/* Gradient Overlay */}

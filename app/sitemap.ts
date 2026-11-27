@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const currentDate = new Date().toISOString();
 
 	// Static Routes
-	const routes = ["", "/about", "/investor-relation"];
+	const routes = ["", "/about", "/services", "/investor-relation"];
 
 	const staticEntries: MetadataRoute.Sitemap = routes.flatMap((route) => {
 		return ["id", "en"].map((lang) => {
@@ -72,8 +72,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 				priority: route === "" ? 1.0 : 0.8,
 				alternates: {
 					languages: {
-						id: `${BASE_URL}/id${route}`,
-						en: `${BASE_URL}/en${route}`,
+						"id-ID": `${BASE_URL}/id${route}`,
+						"en-US": `${BASE_URL}/en${route}`,
 					},
 				},
 			};
@@ -98,8 +98,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 					priority: 0.6,
 					alternates: {
 						languages: {
-							id: `${BASE_URL}/id/investor-relation/${slug}`,
-							en: `${BASE_URL}/en/investor-relation/${slug}`,
+							"id-ID": `${BASE_URL}/id/investor-relation/${slug}`,
+							"en-US": `${BASE_URL}/en/investor-relation/${slug}`,
 						},
 					},
 				};

@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     // Use metadata from API
     const title = meta.title || (lang === "id" ? "Layanan Kami" : "Our Services");
     const description = meta.description || "";
-    const ogImage = meta.og_image || `${SITE_URL}/og-services.jpg`;
+    const ogImage = meta.og_image || `${SITE_URL}/assets/home-og.webp`;
 
     return {
         title: title,

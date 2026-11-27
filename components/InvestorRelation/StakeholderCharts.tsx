@@ -1,7 +1,3 @@
-"use client";
-
-import React from "react";
-import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import {
 	getShareSnapshot,
 	type NormalizedShareRecord,
@@ -86,6 +82,12 @@ const StakeholderCharts = ({
 		},
 	];
 
+	// Rounded caps need a minimum arc length to stay visible.
+	const arcPercent = (percent: number) =>
+		percent > 0 ? Math.min(100, Math.max(percent, 2)) : 0;
+	const majorityArc = arcPercent(majorityPercent);
+	const publicArc = arcPercent(publicPercent);
+
 	return (
 		<section className="w-full py-20 bg-white">
 			<div className="mx-auto max-w-[1440px] px-4 md:px-10">
@@ -136,32 +138,36 @@ const StakeholderCharts = ({
 						{/* Chart 1: Majority */}
 						<div className="relative w-[280px] h-[280px] flex flex-col items-center justify-center">
 							<div className="absolute inset-0">
-								<ResponsiveContainer width="100%" height="100%">
-									<PieChart>
-										<Pie
-											data={[
-												{ value: majorityPercent },
-												{ value: publicPercent },
-											]}
-											cx="50%"
-											cy="50%"
-											innerRadius={80}
-											outerRadius={100}
-											startAngle={90}
-											endAngle={-270}
-											dataKey="value"
-											stroke="none"
-											cornerRadius={10}
-											paddingAngle={-5}
-										>
-											<Cell fill={dataDisplay[0].color} />{" "}
-											{/* Majority Color */}
-											<Cell fill="#f1f5f9" />{" "}
-											{/* Remaining is gray/empty color, or public color if full pie? Design shows two separate rings. */}
-											{/* Design trend: Highlight the specific part, gray out the rest */}
-										</Pie>
-									</PieChart>
-								</ResponsiveContainer>
+								<svg
+									className="absolute inset-0 h-full w-full"
+									viewBox="0 0 280 280"
+									preserveAspectRatio="xMidYMid meet"
+									aria-hidden="true"
+								>
+									<title>{`${dataDisplay[0].name}: ${majorityPercent}%`}</title>
+									<circle
+										cx="140"
+										cy="140"
+										r="90"
+										fill="none"
+										stroke="#f1f5f9"
+										strokeWidth="20"
+									/>
+									{majorityArc > 0 && (
+										<circle
+											cx="140"
+											cy="140"
+											r="90"
+											fill="none"
+											stroke={dataDisplay[0].color}
+											strokeWidth="20"
+											strokeLinecap="round"
+											pathLength={100}
+											strokeDasharray={`${majorityArc} ${100 - majorityArc}`}
+											transform="rotate(-90 140 140)"
+										/>
+									)}
+								</svg>
 							</div>
 							<div className="text-center z-10">
 								<span className="block text-4xl font-bold text-[#323441]">
@@ -177,31 +183,36 @@ const StakeholderCharts = ({
 						{/* Chart 2: Public */}
 						<div className="relative w-[280px] h-[280px] flex flex-col items-center justify-center">
 							<div className="absolute inset-0">
-								<ResponsiveContainer width="100%" height="100%">
-									<PieChart>
-										<Pie
-											data={[
-												{ value: publicPercent },
-												{ value: majorityPercent },
-											]}
-											// Order matters for where the "start" of the highlight is if using startAngle 90.
-											// Ideally we want the "Public" slice to look independent or complementary.
-											// Let's just highlight Public % and gray out rest.
-											cx="50%"
-											cy="50%"
-											innerRadius={80}
-											outerRadius={100}
-											startAngle={90}
-											endAngle={-270}
-											dataKey="value"
-											stroke="none"
-											cornerRadius={10}
-										>
-											<Cell fill={dataDisplay[1].color} /> {/* Public Color */}
-											<Cell fill="#f1f5f9" /> {/* Rest */}
-										</Pie>
-									</PieChart>
-								</ResponsiveContainer>
+								<svg
+									className="absolute inset-0 h-full w-full"
+									viewBox="0 0 280 280"
+									preserveAspectRatio="xMidYMid meet"
+									aria-hidden="true"
+								>
+									<title>{`${dataDisplay[1].name}: ${publicPercent}%`}</title>
+									<circle
+										cx="140"
+										cy="140"
+										r="90"
+										fill="none"
+										stroke="#f1f5f9"
+										strokeWidth="20"
+									/>
+									{publicArc > 0 && (
+										<circle
+											cx="140"
+											cy="140"
+											r="90"
+											fill="none"
+											stroke={dataDisplay[1].color}
+											strokeWidth="20"
+											strokeLinecap="round"
+											pathLength={100}
+											strokeDasharray={`${publicArc} ${100 - publicArc}`}
+											transform="rotate(-90 140 140)"
+										/>
+									)}
+								</svg>
 							</div>
 							<div className="text-center z-10">
 								<span className="block text-4xl font-bold text-[#323441]">

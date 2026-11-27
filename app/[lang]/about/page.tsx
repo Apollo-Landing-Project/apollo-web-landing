@@ -49,7 +49,7 @@ export async function generateMetadata({
 		data.metadata?.title || (lang === "id" ? "Tentang Kami" : "About Us");
 	const description =
 		data.metadata?.description || "Apollo Global Interactive Legacy.";
-	const ogImage = data.metadata?.og_image || `${SITE_URL}/og-about.jpg`;
+	const ogImage = data.metadata?.og_image || `${SITE_URL}/assets/home-og.webp`;
 
 	return {
 		title: title,

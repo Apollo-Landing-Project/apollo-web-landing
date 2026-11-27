@@ -87,7 +87,7 @@ export default function Hero({ lang = "en", data }: { lang?: string, data: HeroI
                                         <motion.h1
                                             custom={0}
                                             variants={textVariants}
-                                            initial="hidden"
+                                            initial={false}
                                             animate="visible"
                                             className="whitespace-pre-line font-sans font-bold text-4xl sm:text-5xl md:text-[62px] leading-[1.1] md:leading-[85px]"
                                         >

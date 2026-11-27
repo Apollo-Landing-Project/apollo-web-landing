@@ -37,6 +37,7 @@ export default function AboutSection({
                                 src={imageSrc}
                                 alt={imageAlt}
                                 fill
+                                sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 50vw, 720px"
                                 className="object-cover transition-transform duration-700 hover:scale-105"
                             />
                         </div>
@@ -53,6 +54,7 @@ export default function AboutSection({
                                     src={overlayImageSrc}
                                     alt="Overlay Detail"
                                     fill
+                                    sizes="250px"
                                     className="object-cover"
                                 />
                             </div>
@@ -90,6 +92,7 @@ export default function AboutSection({
                                     src={imageSrc}
                                     alt={imageAlt}
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                             </div>
@@ -109,6 +112,7 @@ export default function AboutSection({
                                     src={imageSrc}
                                     alt={imageAlt}
                                     fill
+                                    sizes="100vw"
                                     className="object-cover"
                                 />
                             </div>
